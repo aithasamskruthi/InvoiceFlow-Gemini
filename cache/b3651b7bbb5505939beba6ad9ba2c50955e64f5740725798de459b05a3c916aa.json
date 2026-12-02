@@ -1,0 +1,28 @@
+{
+  "fields": {
+    "vendor_name": "Horizon Catering Services",
+    "vendor_gstin": "07AABCH7890M1Z2",
+    "invoice_number": "HCS-1187",
+    "invoice_date": "2026-11-25",
+    "po_reference": "PO-1007",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Corporate event catering - 150 guests",
+        "quantity": 1.0,
+        "unit_price": 121540.0,
+        "amount": 121540.0
+      }
+    ],
+    "subtotal": 103000.0,
+    "tax_amount": 18540.0,
+    "tax_rate_percent": 18.0,
+    "tax_included_in_total": true,
+    "total": 121540.0,
+    "bank_account_number": "22700890123456",
+    "confidence": 0.95,
+    "notes": "Subtotal and tax amount were reverse-calculated from the total amount and tax rate as they were not explicitly itemized in the text."
+  },
+  "source": "gemini",
+  "saved_at": "2026-12-02T20:13:01"
+}

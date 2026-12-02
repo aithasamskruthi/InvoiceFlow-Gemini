@@ -1,0 +1,161 @@
+[
+  {
+    "order": 1,
+    "file": "01_apex_happy_path.pdf",
+    "title": "Happy path: clean invoice, exact PO match",
+    "scenario": "Clean text PDF, explicit PO, amounts match to the rupee. Everything passes.",
+    "expected": "Approve",
+    "expect": {
+      "amount_vs_po": "pass",
+      "bank_details": "pass"
+    },
+    "edge": null
+  },
+  {
+    "order": 2,
+    "file": "02_bluewave_itemised_alias_name.pdf",
+    "title": "Different layout + vendor name variant + 1% variance",
+    "scenario": "Another vendor's layout (IGST, dd/mm/yyyy). Name printed as 'Pvt. Ltd.' vs 'Private Limited' in the master. Invoice is +1.0% over the PO, inside the 2% tolerance.",
+    "expected": "Approve",
+    "expect": {
+      "vendor_identity": "pass",
+      "amount_vs_po": "pass"
+    },
+    "edge": null
+  },
+  {
+    "order": 3,
+    "file": "03_cedar_tax_embedded.pdf",
+    "title": "Tax embedded in the total",
+    "scenario": "Only a GST-inclusive total (59,000) is shown. The process backs out 18% to get a net of 50,000 and matches it to the PO.",
+    "expected": "Approve",
+    "expect": {
+      "amount_vs_po": "pass"
+    },
+    "edge": null
+  },
+  {
+    "order": 4,
+    "file": "04_delta_bundled_no_po.pdf",
+    "title": "Bundled line item and no PO number",
+    "scenario": "One bundled lump-sum line and no PO reference. Delta has exactly one open PO that fits, so the PO is inferred, but never auto-approved on an inference.",
+    "expected": "Hold",
+    "expect": {
+      "po_reference": "warn"
+    },
+    "edge": null
+  },
+  {
+    "order": 5,
+    "file": "05a_evergreen_split_part1.pdf",
+    "title": "EDGE 1a: Split PO, invoice 1 of 3",
+    "scenario": "Phase 1 (80,000) against a 200,000 PO. Partial billing: checked against the PO balance, not the full value.",
+    "expected": "Approve",
+    "expect": {
+      "amount_vs_po": "pass"
+    },
+    "edge": "Edge 1: Split PO"
+  },
+  {
+    "order": 6,
+    "file": "05b_evergreen_split_part2.pdf",
+    "title": "EDGE 1b: Split PO, invoice 2 of 3",
+    "scenario": "Phase 2 (70,000). Remaining balance is now 120,000, so this is approved and 50,000 stays open.",
+    "expected": "Approve",
+    "expect": {
+      "amount_vs_po": "pass"
+    },
+    "edge": "Edge 1: Split PO"
+  },
+  {
+    "order": 7,
+    "file": "05c_evergreen_split_part3_over_balance.pdf",
+    "title": "EDGE 1c: Split PO, invoice 3 exceeds balance",
+    "scenario": "Phase 3 bills 60,000 but only 50,000 is left on the PO. It would have passed against the full PO value; against the real remaining balance it fails.",
+    "expected": "Hold",
+    "expect": {
+      "amount_vs_po": "fail"
+    },
+    "edge": "Edge 1: Split PO"
+  },
+  {
+    "order": 8,
+    "file": "06_apex_changed_bank_account.pdf",
+    "title": "EDGE 2: Changed bank account (fraud pattern)",
+    "scenario": "Everything else is perfect, but the bank account differs from the vendor master. Classic payment-fraud pattern: hold and verify by phone.",
+    "expected": "Hold",
+    "expect": {
+      "bank_details": "fail",
+      "amount_vs_po": "pass"
+    },
+    "edge": "Edge 2: Changed bank details"
+  },
+  {
+    "order": 9,
+    "file": "07_apex_duplicate_invoice.pdf",
+    "title": "Exact duplicate of an already paid invoice",
+    "scenario": "Same vendor and invoice number as one paid on 14 Oct (in the payment history). Rejected to prevent double payment.",
+    "expected": "Reject",
+    "expect": {
+      "duplicate_exact": "fail"
+    },
+    "edge": "Bonus: duplicate"
+  },
+  {
+    "order": 10,
+    "file": "08_bluewave_near_duplicate.pdf",
+    "title": "Near-duplicate: same amount, new number, 4 days later",
+    "scenario": "Different invoice number but the same vendor, the same amount and a date 4 days after a paid invoice. Could be a re-issue, so hold, don't reject.",
+    "expected": "Hold",
+    "expect": {
+      "duplicate_near": "warn",
+      "duplicate_exact": "pass"
+    },
+    "edge": "Bonus: near-duplicate"
+  },
+  {
+    "order": 11,
+    "file": "09_cedar_scanned_missing_invoice_no.pdf",
+    "title": "EDGE 3: Scanned image, invoice number missing",
+    "scenario": "A skewed, noisy scan with no text layer and a blank invoice-number field. Read by vision, the process flags the missing field and refuses to guess.",
+    "expected": "Hold",
+    "expect": {
+      "required_fields": "fail"
+    },
+    "edge": "Edge 3: Scanned + missing field"
+  },
+  {
+    "order": 12,
+    "file": "10_horizon_embedded_tax_over_po.pdf",
+    "title": "EDGE 4: Embedded tax pushes net 3% over the PO",
+    "scenario": "Gross 1,21,540 looks close to the PO, but backing out 18% GST gives a net of 1,03,000, which is 3% over the 1,00,000 PO and outside tolerance.",
+    "expected": "Hold",
+    "expect": {
+      "amount_vs_po": "fail"
+    },
+    "edge": "Edge 4: Embedded tax over tolerance"
+  },
+  {
+    "order": 13,
+    "file": "11_falcon_blocked_vendor.pdf",
+    "title": "Blocked vendor",
+    "scenario": "A perfectly formatted invoice from a vendor procurement has blocked. Rejected regardless of the PO.",
+    "expected": "Reject",
+    "expect": {
+      "vendor_status": "fail"
+    },
+    "edge": "Bonus: blocked vendor"
+  },
+  {
+    "order": 14,
+    "file": "12_zenith_unknown_vendor.pdf",
+    "title": "Unknown vendor, no PO",
+    "scenario": "A vendor that is not in the master and quotes no PO. Held for onboarding and verification.",
+    "expected": "Hold",
+    "expect": {
+      "vendor_identity": "fail",
+      "po_reference": "fail"
+    },
+    "edge": "Bonus: unknown vendor"
+  }
+]

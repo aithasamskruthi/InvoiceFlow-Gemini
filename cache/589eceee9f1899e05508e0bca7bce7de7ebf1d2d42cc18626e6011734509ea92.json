@@ -1,0 +1,28 @@
+{
+  "fields": {
+    "vendor_name": "Apex Office Supplies Pvt Ltd",
+    "vendor_gstin": "29AABCA1234F1Z5",
+    "invoice_number": "INV-A-0412",
+    "invoice_date": "14-Oct-2026",
+    "po_reference": "PO-0900",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Printer toner bulk order",
+        "quantity": 20,
+        "unit_price": 2000.0,
+        "amount": 40000.0
+      }
+    ],
+    "subtotal": 40000.0,
+    "tax_amount": 7200.0,
+    "tax_rate_percent": 18.0,
+    "tax_included_in_total": false,
+    "total": 47200.0,
+    "bank_account_number": "50100234567890",
+    "confidence": 1.0,
+    "notes": ""
+  },
+  "source": "gemini",
+  "saved_at": "2026-12-02T20:17:57"
+}

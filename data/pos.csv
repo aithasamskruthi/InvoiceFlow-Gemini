@@ -1,0 +1,13 @@
+po_number,vendor_id,description,net_amount,consumed_net,status,issue_date
+PO-0900,V001,Printer toner bulk order (Oct),40000,40000,closed,2026-09-30
+PO-0950,V002,"Warehouse transfers (Nov, paid)",62500,62500,closed,2026-11-02
+PO-1001,V001,Office stationery and printer consumables,85000,0,open,2026-11-05
+PO-1002,V002,Freight and logistics services - Nov 2026,120000,0,open,2026-11-03
+PO-1003,V003,Annual software support - Q4 2026,50000,0,open,2026-10-28
+PO-1004,V004,Corrugated packaging materials,64000,0,open,2026-11-08
+PO-1005,V005,Facility management retainer (3 phases),200000,0,open,2026-11-01
+PO-1006,V001,Ergonomic office chairs,30000,0,open,2026-11-12
+PO-1007,V007,Corporate event catering,100000,0,open,2026-11-10
+PO-1008,V002,Warehouse transfer services (Nov),62500,0,open,2026-11-15
+PO-1009,V003,Network cabling and installation,75000,0,open,2026-11-09
+PO-1010,V006,Bulk stationery order,25000,0,open,2026-11-04

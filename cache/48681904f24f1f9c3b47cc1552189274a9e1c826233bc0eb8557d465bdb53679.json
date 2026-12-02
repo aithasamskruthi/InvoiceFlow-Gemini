@@ -1,0 +1,28 @@
+{
+  "fields": {
+    "vendor_name": "Evergreen Facilities Management Pvt Ltd",
+    "vendor_gstin": "33AABCE5678K1Z9",
+    "invoice_number": "EFM-2611-001",
+    "invoice_date": "10-Nov-2026",
+    "po_reference": "PO-1005",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Facility management retainer - Phase 1 (40%)",
+        "quantity": 1,
+        "unit_price": 80000.0,
+        "amount": 80000.0
+      }
+    ],
+    "subtotal": 80000.0,
+    "tax_amount": 14400.0,
+    "tax_rate_percent": 18.0,
+    "tax_included_in_total": false,
+    "total": 94400.0,
+    "bank_account_number": "90500678901234",
+    "confidence": 1.0,
+    "notes": ""
+  },
+  "source": "gemini",
+  "saved_at": "2026-12-02T20:01:50"
+}

@@ -1,0 +1,28 @@
+{
+  "fields": {
+    "vendor_name": "Cedar IT Services LLP",
+    "vendor_gstin": "06AABFC3456H1Z7",
+    "invoice_number": null,
+    "invoice_date": "26/11/2026",
+    "po_reference": "PO-1009",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Network cabling and installation",
+        "quantity": 1,
+        "unit_price": 75000,
+        "amount": 75000
+      }
+    ],
+    "subtotal": 75000,
+    "tax_amount": 13500.0,
+    "tax_rate_percent": 18.0,
+    "tax_included_in_total": false,
+    "total": 88500.0,
+    "bank_account_number": "70300456789012",
+    "confidence": 0.78,
+    "notes": "Scanned image. The invoice number field is blank/illegible."
+  },
+  "source": "pre-seeded demo cache",
+  "saved_at": "2026-11-29T18:36:49"
+}

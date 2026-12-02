@@ -1,0 +1,8 @@
+vendor_id,legal_name,aliases,status,status_note,bank_account,tax_id,gst_rate,email,bank_name,ifsc,address
+V001,Apex Office Supplies Pvt Ltd,Apex Office Supplies|Apex Office,approved,,50100234567890,29AABCA1234F1Z5,0.18,billing@apexoffice.example,"HDFC Bank, Bengaluru",HDFC0001234,"14 Residency Road|Bengaluru, Karnataka 560025"
+V002,Bluewave Logistics Private Limited,Bluewave Logistics|Bluewave,approved,,60200345678901,27AABCB2345G1Z6,0.18,accounts@bluewave.example,"ICICI Bank, Mumbai",ICIC0002345,"Plot 22, MIDC Andheri East|Mumbai, Maharashtra 400093"
+V003,Cedar IT Services LLP,Cedar IT|Cedar IT Services,approved,,70300456789012,06AABFC3456H1Z7,0.18,finance@cedarit.example,"Axis Bank, Gurugram",UTIB0003456,"Tower B, Cyber Hub|Gurugram, Haryana 122002"
+V004,Delta Packaging Co.,Delta Packaging,approved,,80400567890123,24AABCD4567J1Z8,0.12,sales@deltapack.example,"SBI, Ahmedabad",SBIN0004567,"Survey 41, GIDC Vatva|Ahmedabad, Gujarat 382445"
+V005,Evergreen Facilities Management Pvt Ltd,Evergreen Facilities|Evergreen FM,approved,,90500678901234,33AABCE5678K1Z9,0.18,ar@evergreenfm.example,"Kotak Bank, Chennai",KKBK0005678,"88 Anna Salai|Chennai, Tamil Nadu 600002"
+V006,Falcon Stationers,Falcon Stationery,blocked,Blocked by procurement: failed compliance review (Aug 2026).,11600789012345,19AABCF6789L1Z1,0.18,orders@falcon.example,"PNB, Kolkata",PUNB0006789,"5 Park Street|Kolkata, West Bengal 700016"
+V007,Horizon Catering Services,Horizon Catering,approved,,22700890123456,07AABCH7890M1Z2,0.18,events@horizoncatering.example,"Yes Bank, Delhi",YESB0007890,12 Nehru Place|New Delhi 110019

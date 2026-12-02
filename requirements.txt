@@ -1,0 +1,9 @@
+streamlit>=1.40
+google-genai
+pdfplumber
+pymupdf
+pandas
+rapidfuzz
+python-dotenv
+reportlab
+pillow

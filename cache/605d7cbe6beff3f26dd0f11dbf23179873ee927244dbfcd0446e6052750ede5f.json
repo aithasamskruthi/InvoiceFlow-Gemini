@@ -1,0 +1,58 @@
+{
+  "fields": {
+    "vendor_name": "Larkfield Stationers",
+    "vendor_gstin": "SPECIMEN-TAX-0001",
+    "invoice_number": "INV-2026-0142",
+    "invoice_date": "18 September 2026",
+    "po_reference": "PO-77310",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "A4 copier paper, 75 gsm, ream of 500",
+        "quantity": 20,
+        "unit_price": 285.0,
+        "amount": 5700.0
+      },
+      {
+        "description": "Ballpoint pens, blue, box of 50",
+        "quantity": 4,
+        "unit_price": 420.0,
+        "amount": 1680.0
+      },
+      {
+        "description": "Lever-arch files, A4, pack of 10",
+        "quantity": 3,
+        "unit_price": 899.0,
+        "amount": 2697.0
+      },
+      {
+        "description": "Whiteboard markers, assorted, pack of 4",
+        "quantity": 6,
+        "unit_price": 160.0,
+        "amount": 960.0
+      },
+      {
+        "description": "Desk organiser, mesh, black",
+        "quantity": 5,
+        "unit_price": 349.0,
+        "amount": 1745.0
+      },
+      {
+        "description": "Sticky notes, 76 x 76 mm, pack of 12",
+        "quantity": 8,
+        "unit_price": 240.0,
+        "amount": 1920.0
+      }
+    ],
+    "subtotal": 14702.0,
+    "tax_amount": 2646.36,
+    "tax_rate_percent": 18.0,
+    "tax_included_in_total": false,
+    "total": 17348.36,
+    "bank_account_number": "SPECIMEN-0000-1111",
+    "confidence": 1.0,
+    "notes": ""
+  },
+  "source": "gemini",
+  "saved_at": "2026-12-02T19:00:15"
+}
